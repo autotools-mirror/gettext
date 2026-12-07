@@ -1,12 +1,12 @@
 /* Convenience header for conditional use of GNU <libintl.h>.
    Copyright (C) 1995-2026 Free Software Foundation, Inc.
 
-   This program is free software: you can redistribute it and/or modify
-   it under the terms of the GNU Lesser General Public License as published by
-   the Free Software Foundation; either version 2.1 of the License, or
-   (at your option) any later version.
+   This file is free software: you can redistribute it and/or modify
+   it under the terms of the GNU Lesser General Public License as
+   published by the Free Software Foundation; either version 2.1 of the
+   License, or (at your option) any later version.
 
-   This program is distributed in the hope that it will be useful,
+   This file is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU Lesser General Public License for more details.
@@ -430,26 +430,7 @@ npgettext_aux (const char *domain,
    less efficient than those above.  */
 
 #include <string.h> /* for memcpy */
-
-/* GNULIB_NO_VLA can be defined to disable use of VLAs even if supported.
-   This relates to the -Wvla and -Wvla-larger-than warnings, enabled in
-   the default GCC many warnings set.  This allows programs to disable use
-   of VLAs, which may be unintended, or may be awkward to support portably,
-   or may have security implications due to non-deterministic stack usage.  */
-
-#if (!defined GNULIB_NO_VLA \
-     && (((__GNUC__ >= 3 || defined __clang__) \
-          && !defined __STRICT_ANSI__ && !defined __cplusplus) \
-         /* || (__STDC_VERSION__ == 199901L && !defined __HP_cc)
-            || (__STDC_VERSION__ >= 201112L && !defined __STDC_NO_VLA__) */ ))
-# define _LIBGETTEXT_HAVE_VARIABLE_SIZE_ARRAYS 1
-#else
-# define _LIBGETTEXT_HAVE_VARIABLE_SIZE_ARRAYS 0
-#endif
-
-#if !_LIBGETTEXT_HAVE_VARIABLE_SIZE_ARRAYS
-# include <stdlib.h> /* for malloc, free */
-#endif
+#include <stdlib.h> /* for malloc, free */
 
 #define pgettext_expr(Msgctxt, Msgid) \
   dcpgettext_expr (NULL, Msgctxt, Msgid, LC_MESSAGES)
@@ -468,27 +449,22 @@ dcpgettext_expr (const char *domain,
 {
   size_t msgctxt_len = strlen (msgctxt) + 1;
   size_t msgid_len = strlen (msgid) + 1;
-  const char *translation;
-#if _LIBGETTEXT_HAVE_VARIABLE_SIZE_ARRAYS
-  char msg_ctxt_id[msgctxt_len + msgid_len];
-#else
+  /* Allocate msg_ctxt_id on the stack if small, otherwise on the heap.
+     It's not worth risking a stack overflow.  */
   char buf[1024];
   char *msg_ctxt_id =
     (msgctxt_len + msgid_len <= sizeof (buf)
      ? buf
      : (char *) malloc (msgctxt_len + msgid_len));
   if (msg_ctxt_id != NULL)
-#endif
     {
       memcpy (msg_ctxt_id, msgctxt, msgctxt_len - 1);
       msg_ctxt_id[msgctxt_len - 1] = '\004';
       memcpy (msg_ctxt_id + msgctxt_len, msgid, msgid_len);
-      translation = dcgettext (domain, msg_ctxt_id, category);
+      const char *translation = dcgettext (domain, msg_ctxt_id, category);
       int found_translation = (translation != msg_ctxt_id);
-#if !_LIBGETTEXT_HAVE_VARIABLE_SIZE_ARRAYS
       if (msg_ctxt_id != buf)
         free (msg_ctxt_id);
-#endif
       if (found_translation)
         return translation;
     }
@@ -513,27 +489,23 @@ dcnpgettext_expr (const char *domain,
 {
   size_t msgctxt_len = strlen (msgctxt) + 1;
   size_t msgid_len = strlen (msgid) + 1;
-  const char *translation;
-#if _LIBGETTEXT_HAVE_VARIABLE_SIZE_ARRAYS
-  char msg_ctxt_id[msgctxt_len + msgid_len];
-#else
+  /* Allocate msg_ctxt_id on the stack if small, otherwise on the heap.
+     It's not worth risking a stack overflow.  */
   char buf[1024];
   char *msg_ctxt_id =
     (msgctxt_len + msgid_len <= sizeof (buf)
      ? buf
      : (char *) malloc (msgctxt_len + msgid_len));
   if (msg_ctxt_id != NULL)
-#endif
     {
       memcpy (msg_ctxt_id, msgctxt, msgctxt_len - 1);
       msg_ctxt_id[msgctxt_len - 1] = '\004';
       memcpy (msg_ctxt_id + msgctxt_len, msgid, msgid_len);
-      translation = dcngettext (domain, msg_ctxt_id, msgid_plural, n, category);
+      const char *translation =
+        dcngettext (domain, msg_ctxt_id, msgid_plural, n, category);
       int found_translation = !(translation == msg_ctxt_id || translation == msgid_plural);
-#if !_LIBGETTEXT_HAVE_VARIABLE_SIZE_ARRAYS
       if (msg_ctxt_id != buf)
         free (msg_ctxt_id);
-#endif
       if (found_translation)
         return translation;
     }
