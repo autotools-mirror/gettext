@@ -174,12 +174,25 @@ init_keywords ()
       x_c_keyword ("dngettext:2,3");
       x_c_keyword ("dcngettext:2,3");
       x_c_keyword ("gettext_noop");
+      /* pgettext etc. take a context argument.
+         Treat pgettext_expr like pgettext, dpgettext_expr like dpgettext,
+         dcpgettext_expr like dcpgettext, npgettext_expr like npgettext,
+         dnpgettext_expr like dnpgettext, dcnpgettext_expr like dcnpgettext,
+         because although these *_expr functions are meant to be used for
+         the cases where the arguments are not string literals, it's also OK
+         to use them with string literals as arguments.  */
       x_c_keyword ("pgettext:1c,2");
+      x_c_keyword ("pgettext_expr:1c,2");
       x_c_keyword ("dpgettext:2c,3");
+      x_c_keyword ("dpgettext_expr:2c,3");
       x_c_keyword ("dcpgettext:2c,3");
+      x_c_keyword ("dcpgettext_expr:2c,3");
       x_c_keyword ("npgettext:1c,2,3");
+      x_c_keyword ("npgettext_expr:1c,2,3");
       x_c_keyword ("dnpgettext:2c,3,4");
+      x_c_keyword ("dnpgettext_expr:2c,3,4");
       x_c_keyword ("dcnpgettext:2c,3,4");
+      x_c_keyword ("dcnpgettext_expr:2c,3,4");
 
       if (additional_keywords_kde)
         {
@@ -233,11 +246,17 @@ init_keywords ()
       x_objc_keyword ("dcngettext:2,3");
       x_objc_keyword ("gettext_noop");
       x_objc_keyword ("pgettext:1c,2");
+      x_objc_keyword ("pgettext_expr:1c,2");
       x_objc_keyword ("dpgettext:2c,3");
+      x_objc_keyword ("dpgettext_expr:2c,3");
       x_objc_keyword ("dcpgettext:2c,3");
+      x_objc_keyword ("dcpgettext_expr:2c,3");
       x_objc_keyword ("npgettext:1c,2,3");
+      x_objc_keyword ("npgettext_expr:1c,2,3");
       x_objc_keyword ("dnpgettext:2c,3,4");
+      x_objc_keyword ("dnpgettext_expr:2c,3,4");
       x_objc_keyword ("dcnpgettext:2c,3,4");
+      x_objc_keyword ("dcnpgettext_expr:2c,3,4");
       x_objc_keyword ("NSLocalizedString");       /* similar to gettext */
       x_objc_keyword ("_");                       /* similar to gettext */
       x_objc_keyword ("NSLocalizedStaticString"); /* similar to gettext_noop */
@@ -261,14 +280,23 @@ init_flag_table_c ()
   xgettext_record_flag ("dcngettext:3:pass-c-format");
   xgettext_record_flag ("gettext_noop:1:pass-c-format");
   xgettext_record_flag ("pgettext:2:pass-c-format");
+  xgettext_record_flag ("pgettext_expr:2:pass-c-format");
   xgettext_record_flag ("dpgettext:3:pass-c-format");
+  xgettext_record_flag ("dpgettext_expr:3:pass-c-format");
   xgettext_record_flag ("dcpgettext:3:pass-c-format");
+  xgettext_record_flag ("dcpgettext_expr:3:pass-c-format");
   xgettext_record_flag ("npgettext:2:pass-c-format");
   xgettext_record_flag ("npgettext:3:pass-c-format");
+  xgettext_record_flag ("npgettext_expr:2:pass-c-format");
+  xgettext_record_flag ("npgettext_expr:3:pass-c-format");
   xgettext_record_flag ("dnpgettext:3:pass-c-format");
   xgettext_record_flag ("dnpgettext:4:pass-c-format");
+  xgettext_record_flag ("dnpgettext_expr:3:pass-c-format");
+  xgettext_record_flag ("dnpgettext_expr:4:pass-c-format");
   xgettext_record_flag ("dcnpgettext:3:pass-c-format");
   xgettext_record_flag ("dcnpgettext:4:pass-c-format");
+  xgettext_record_flag ("dcnpgettext_expr:3:pass-c-format");
+  xgettext_record_flag ("dcnpgettext_expr:4:pass-c-format");
 
   /* <stdio.h> */
   xgettext_record_flag ("fprintf:2:c-format");
@@ -306,14 +334,23 @@ init_flag_table_c ()
   xgettext_record_flag ("dcngettext:3:pass-c++-format");
   xgettext_record_flag ("gettext_noop:1:pass-c++-format");
   xgettext_record_flag ("pgettext:2:pass-c++-format");
+  xgettext_record_flag ("pgettext_expr:2:pass-c++-format");
   xgettext_record_flag ("dpgettext:3:pass-c++-format");
+  xgettext_record_flag ("dpgettext_expr:3:pass-c++-format");
   xgettext_record_flag ("dcpgettext:3:pass-c++-format");
+  xgettext_record_flag ("dcpgettext_expr:3:pass-c++-format");
   xgettext_record_flag ("npgettext:2:pass-c++-format");
   xgettext_record_flag ("npgettext:3:pass-c++-format");
+  xgettext_record_flag ("npgettext_expr:2:pass-c++-format");
+  xgettext_record_flag ("npgettext_expr:3:pass-c++-format");
   xgettext_record_flag ("dnpgettext:3:pass-c++-format");
   xgettext_record_flag ("dnpgettext:4:pass-c++-format");
+  xgettext_record_flag ("dnpgettext_expr:3:pass-c++-format");
+  xgettext_record_flag ("dnpgettext_expr:4:pass-c++-format");
   xgettext_record_flag ("dcnpgettext:3:pass-c++-format");
   xgettext_record_flag ("dcnpgettext:4:pass-c++-format");
+  xgettext_record_flag ("dcnpgettext_expr:3:pass-c++-format");
+  xgettext_record_flag ("dcnpgettext_expr:4:pass-c++-format");
 
   /* C++ <format> */
   xgettext_record_flag ("vformat:1:c++-format");
@@ -330,14 +367,23 @@ init_flag_table_c ()
   xgettext_record_flag ("dcngettext:3:pass-qt-format");
   xgettext_record_flag ("gettext_noop:1:pass-qt-format");
   xgettext_record_flag ("pgettext:2:pass-qt-format");
+  xgettext_record_flag ("pgettext_expr:2:pass-qt-format");
   xgettext_record_flag ("dpgettext:3:pass-qt-format");
+  xgettext_record_flag ("dpgettext_expr:3:pass-qt-format");
   xgettext_record_flag ("dcpgettext:3:pass-qt-format");
+  xgettext_record_flag ("dcpgettext_expr:3:pass-qt-format");
   xgettext_record_flag ("npgettext:2:pass-qt-format");
   xgettext_record_flag ("npgettext:3:pass-qt-format");
+  xgettext_record_flag ("npgettext_expr:2:pass-qt-format");
+  xgettext_record_flag ("npgettext_expr:3:pass-qt-format");
   xgettext_record_flag ("dnpgettext:3:pass-qt-format");
   xgettext_record_flag ("dnpgettext:4:pass-qt-format");
+  xgettext_record_flag ("dnpgettext_expr:3:pass-qt-format");
+  xgettext_record_flag ("dnpgettext_expr:4:pass-qt-format");
   xgettext_record_flag ("dcnpgettext:3:pass-qt-format");
   xgettext_record_flag ("dcnpgettext:4:pass-qt-format");
+  xgettext_record_flag ("dcnpgettext_expr:3:pass-qt-format");
+  xgettext_record_flag ("dcnpgettext_expr:4:pass-qt-format");
 
   xgettext_record_flag ("gettext:1:pass-kde-format");
   xgettext_record_flag ("dgettext:2:pass-kde-format");
@@ -350,14 +396,23 @@ init_flag_table_c ()
   xgettext_record_flag ("dcngettext:3:pass-kde-format");
   xgettext_record_flag ("gettext_noop:1:pass-kde-format");
   xgettext_record_flag ("pgettext:2:pass-kde-format");
+  xgettext_record_flag ("pgettext_expr:2:pass-kde-format");
   xgettext_record_flag ("dpgettext:3:pass-kde-format");
+  xgettext_record_flag ("dpgettext_expr:3:pass-kde-format");
   xgettext_record_flag ("dcpgettext:3:pass-kde-format");
+  xgettext_record_flag ("dcpgettext_expr:3:pass-kde-format");
   xgettext_record_flag ("npgettext:2:pass-kde-format");
   xgettext_record_flag ("npgettext:3:pass-kde-format");
+  xgettext_record_flag ("npgettext_expr:2:pass-kde-format");
+  xgettext_record_flag ("npgettext_expr:3:pass-kde-format");
   xgettext_record_flag ("dnpgettext:3:pass-kde-format");
   xgettext_record_flag ("dnpgettext:4:pass-kde-format");
+  xgettext_record_flag ("dnpgettext_expr:3:pass-kde-format");
+  xgettext_record_flag ("dnpgettext_expr:4:pass-kde-format");
   xgettext_record_flag ("dcnpgettext:3:pass-kde-format");
   xgettext_record_flag ("dcnpgettext:4:pass-kde-format");
+  xgettext_record_flag ("dcnpgettext_expr:3:pass-kde-format");
+  xgettext_record_flag ("dcnpgettext_expr:4:pass-kde-format");
 
   xgettext_record_flag ("gettext:1:pass-boost-format");
   xgettext_record_flag ("dgettext:2:pass-boost-format");
@@ -370,14 +425,23 @@ init_flag_table_c ()
   xgettext_record_flag ("dcngettext:3:pass-boost-format");
   xgettext_record_flag ("gettext_noop:1:pass-boost-format");
   xgettext_record_flag ("pgettext:2:pass-boost-format");
+  xgettext_record_flag ("pgettext_expr:2:pass-boost-format");
   xgettext_record_flag ("dpgettext:3:pass-boost-format");
+  xgettext_record_flag ("dpgettext_expr:3:pass-boost-format");
   xgettext_record_flag ("dcpgettext:3:pass-boost-format");
+  xgettext_record_flag ("dcpgettext_expr:3:pass-boost-format");
   xgettext_record_flag ("npgettext:2:pass-boost-format");
   xgettext_record_flag ("npgettext:3:pass-boost-format");
+  xgettext_record_flag ("npgettext_expr:2:pass-boost-format");
+  xgettext_record_flag ("npgettext_expr:3:pass-boost-format");
   xgettext_record_flag ("dnpgettext:3:pass-boost-format");
   xgettext_record_flag ("dnpgettext:4:pass-boost-format");
+  xgettext_record_flag ("dnpgettext_expr:3:pass-boost-format");
+  xgettext_record_flag ("dnpgettext_expr:4:pass-boost-format");
   xgettext_record_flag ("dcnpgettext:3:pass-boost-format");
   xgettext_record_flag ("dcnpgettext:4:pass-boost-format");
+  xgettext_record_flag ("dcnpgettext_expr:3:pass-boost-format");
+  xgettext_record_flag ("dcnpgettext_expr:4:pass-boost-format");
 
   /* <boost/format.hpp> */
   xgettext_record_flag ("format:1:boost-format");
@@ -399,14 +463,23 @@ init_flag_table_objc ()
   xgettext_record_flag ("dcngettext:3:pass-objc-format");
   xgettext_record_flag ("gettext_noop:1:pass-objc-format");
   xgettext_record_flag ("pgettext:2:pass-objc-format");
+  xgettext_record_flag ("pgettext_expr:2:pass-objc-format");
   xgettext_record_flag ("dpgettext:3:pass-objc-format");
+  xgettext_record_flag ("dpgettext_expr:3:pass-objc-format");
   xgettext_record_flag ("dcpgettext:3:pass-objc-format");
+  xgettext_record_flag ("dcpgettext_expr:3:pass-objc-format");
   xgettext_record_flag ("npgettext:2:pass-objc-format");
   xgettext_record_flag ("npgettext:3:pass-objc-format");
+  xgettext_record_flag ("npgettext_expr:2:pass-objc-format");
+  xgettext_record_flag ("npgettext_expr:3:pass-objc-format");
   xgettext_record_flag ("dnpgettext:3:pass-objc-format");
   xgettext_record_flag ("dnpgettext:4:pass-objc-format");
+  xgettext_record_flag ("dnpgettext_expr:3:pass-objc-format");
+  xgettext_record_flag ("dnpgettext_expr:4:pass-objc-format");
   xgettext_record_flag ("dcnpgettext:3:pass-objc-format");
   xgettext_record_flag ("dcnpgettext:4:pass-objc-format");
+  xgettext_record_flag ("dcnpgettext_expr:3:pass-objc-format");
+  xgettext_record_flag ("dcnpgettext_expr:4:pass-objc-format");
   xgettext_record_flag ("NSLocalizedString:1:pass-c-format");
   xgettext_record_flag ("NSLocalizedString:1:pass-objc-format");
   xgettext_record_flag ("_:1:pass-c-format");
@@ -432,14 +505,23 @@ init_flag_table_gcc_internal ()
   xgettext_record_flag ("dcngettext:3:pass-gcc-internal-format");
   xgettext_record_flag ("gettext_noop:1:pass-gcc-internal-format");
   xgettext_record_flag ("pgettext:2:pass-gcc-internal-format");
+  xgettext_record_flag ("pgettext_expr:2:pass-gcc-internal-format");
   xgettext_record_flag ("dpgettext:3:pass-gcc-internal-format");
+  xgettext_record_flag ("dpgettext_expr:3:pass-gcc-internal-format");
   xgettext_record_flag ("dcpgettext:3:pass-gcc-internal-format");
+  xgettext_record_flag ("dcpgettext_expr:3:pass-gcc-internal-format");
   xgettext_record_flag ("npgettext:2:pass-gcc-internal-format");
   xgettext_record_flag ("npgettext:3:pass-gcc-internal-format");
+  xgettext_record_flag ("npgettext_expr:2:pass-gcc-internal-format");
+  xgettext_record_flag ("npgettext_expr:3:pass-gcc-internal-format");
   xgettext_record_flag ("dnpgettext:3:pass-gcc-internal-format");
   xgettext_record_flag ("dnpgettext:4:pass-gcc-internal-format");
+  xgettext_record_flag ("dnpgettext_expr:3:pass-gcc-internal-format");
+  xgettext_record_flag ("dnpgettext_expr:4:pass-gcc-internal-format");
   xgettext_record_flag ("dcnpgettext:3:pass-gcc-internal-format");
   xgettext_record_flag ("dcnpgettext:4:pass-gcc-internal-format");
+  xgettext_record_flag ("dcnpgettext_expr:3:pass-gcc-internal-format");
+  xgettext_record_flag ("dcnpgettext_expr:4:pass-gcc-internal-format");
 #if 0 /* This should better be done inside GCC.  */
   /* grepping for ATTRIBUTE_PRINTF in gcc-3.3/gcc/?*.h */
   /* c-format.c */
@@ -512,14 +594,23 @@ init_flag_table_gcc_internal ()
   xgettext_record_flag ("dcngettext:3:pass-gfc-internal-format");
   xgettext_record_flag ("gettext_noop:1:pass-gfc-internal-format");
   xgettext_record_flag ("pgettext:2:pass-gfc-internal-format");
+  xgettext_record_flag ("pgettext_expr:2:pass-gfc-internal-format");
   xgettext_record_flag ("dpgettext:3:pass-gfc-internal-format");
+  xgettext_record_flag ("dpgettext_expr:3:pass-gfc-internal-format");
   xgettext_record_flag ("dcpgettext:3:pass-gfc-internal-format");
+  xgettext_record_flag ("dcpgettext_expr:3:pass-gfc-internal-format");
   xgettext_record_flag ("npgettext:2:pass-gfc-internal-format");
   xgettext_record_flag ("npgettext:3:pass-gfc-internal-format");
+  xgettext_record_flag ("npgettext_expr:2:pass-gfc-internal-format");
+  xgettext_record_flag ("npgettext_expr:3:pass-gfc-internal-format");
   xgettext_record_flag ("dnpgettext:3:pass-gfc-internal-format");
   xgettext_record_flag ("dnpgettext:4:pass-gfc-internal-format");
+  xgettext_record_flag ("dnpgettext_expr:3:pass-gfc-internal-format");
+  xgettext_record_flag ("dnpgettext_expr:4:pass-gfc-internal-format");
   xgettext_record_flag ("dcnpgettext:3:pass-gfc-internal-format");
   xgettext_record_flag ("dcnpgettext:4:pass-gfc-internal-format");
+  xgettext_record_flag ("dcnpgettext_expr:3:pass-gfc-internal-format");
+  xgettext_record_flag ("dcnpgettext_expr:4:pass-gfc-internal-format");
 #if 0 /* This should better be done inside GCC.  */
   /* fortran/error.c */
   xgettext_record_flag ("gfc_error:1:gfc-internal-format");
