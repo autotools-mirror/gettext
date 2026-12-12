@@ -718,17 +718,28 @@ setlocale_unixlike (int category, const char *locale)
        */
       if (!streq (llCC_buf, locale))
         {
-          if (is_utf8)
+#   ifdef _UCRT
+          /* The UCRT library's setlocale() function supports locale names
+             of the form "ll_CC".  But these locale names may cause trouble in
+             the gnulib modules 'localcharset' and 'localename'.  Therefore,
+             avoid setting them.  Instead, convert such locale names to the form
+             "Language_Country"; setlocale() then adds the code page, producing
+             "Language_Country.codepage".  */
+          if (strlen (llCC_buf) > 3 + 1 + 3)
+#   endif
             {
-              char buf[64+6];
-              strcpy (buf, llCC_buf);
-              strcat (buf, ".65001");
-              result = setlocale (category, buf);
+              if (is_utf8)
+                {
+                  char buf[64+6];
+                  strcpy (buf, llCC_buf);
+                  strcat (buf, ".65001");
+                  result = setlocale (category, buf);
+                }
+              else
+                result = setlocale (category, llCC_buf);
+              if (result != NULL)
+                return result;
             }
-          else
-            result = setlocale (category, llCC_buf);
-          if (result != NULL)
-            return result;
         }
       /* Look it up in language_table.  */
       {
@@ -838,6 +849,91 @@ setlocale_unixlike (int category, const char *locale)
 
   /* Failed.  */
   return NULL;
+}
+
+/* Returns true of actual_locale and desired_locale both specify a codeset
+   and the two codesets disagree.  */
+static bool
+codesets_disagree (const char *actual_locale, const char *desired_locale)
+{
+  const char *actual_codeset = strchr (actual_locale, '.');
+  if (actual_codeset == NULL)
+    return false;
+  actual_codeset++;
+
+  const char *desired_locale_end;
+  /* If desired_locale is of the form
+     "LC_COLLATE=...;LC_CTYPE=...;LC_MONETARY=...;LC_NUMERIC=...;LC_TIME=..."
+     extract the part after "LC_CTYPE=".  */
+  {
+    const char *semicolon = strchr (desired_locale, ';');
+    if (semicolon != NULL)
+      {
+        for (;;)
+          {
+            if (semicolon - desired_locale >= 9
+                && memcmp (desired_locale, "LC_CTYPE=", 9) == 0)
+              {
+                desired_locale += 9;
+                desired_locale_end = semicolon;
+                break;
+              }
+            if (*semicolon == '\0')
+              /* desired_locale contains a ';', but no "LC_CTYPE=".  */
+              return false;
+            desired_locale = semicolon + 1;
+            semicolon = strchr (desired_locale, ';');
+            if (semicolon == NULL)
+              semicolon = desired_locale + strlen (desired_locale);
+          }
+      }
+    else
+      desired_locale_end = desired_locale + strlen (desired_locale);
+  }
+
+  const char *desired_codeset = strchr (desired_locale, '.');
+  if (desired_codeset == NULL || desired_codeset >= desired_locale_end)
+    return false;
+  desired_codeset++;
+
+  const char *desired_codeset_end = strchr (desired_codeset, '@');
+  if (desired_codeset_end == NULL || desired_codeset_end >= desired_locale_end)
+    desired_codeset_end = desired_locale_end;
+
+  size_t actual_codeset_len = strlen (actual_codeset);
+  size_t desired_codeset_len = desired_codeset_end - desired_codeset;
+  if (desired_codeset_len >= 2
+      && (memcmp (desired_codeset, "CP", 2) == 0
+          || memcmp (desired_codeset, "cp", 2) == 0))
+    {
+      desired_codeset += 2;
+      desired_codeset_len -= 2;
+    }
+
+  if (actual_codeset_len == desired_codeset_len
+      && memcmp (actual_codeset, desired_codeset, actual_codeset_len) == 0)
+    return false;
+  if (streq (actual_codeset, "65001")
+      || streq (actual_codeset, "utf8") || streq (actual_codeset, "UTF-8"))
+    {
+      if (desired_codeset_len == 5 && memcmp (desired_codeset, "65001", 5) == 0)
+        return false;
+      if (desired_codeset_len == 4 && memcmp (desired_codeset, "utf8", 5) == 0)
+        return false;
+      if (desired_codeset_len == 5 && memcmp (desired_codeset, "UTF-8", 5) == 0)
+        return false;
+    }
+  else if (streq (actual_codeset, "936"))
+    {
+      if (desired_codeset_len == 3 && memcmp (desired_codeset, "GBK", 3) == 0)
+        return false;
+    }
+  else if (streq (actual_codeset, "1361"))
+    {
+      if (desired_codeset_len == 5 && memcmp (desired_codeset, "JOHAB", 5) == 0)
+        return false;
+    }
+  return true;
 }
 
 # elif defined __ANDROID__
@@ -1697,9 +1793,14 @@ libintl_setlocale (int category, const char *locale)
 
                   /* On native Windows, setlocale(LC_ALL,...) may succeed but
                      set the LC_CTYPE category to an invalid value ("C") when
-                     it does not support the specified encoding.  Report a
-                     failure instead.  */
-                  if (streq (setlocale (LC_CTYPE, NULL), "C"))
+                     it does not support the specified encoding.  Or, the
+                     setlocale_unixlike function may drop the codeset part and
+                     the runtime library then add its default codeset, different
+                     from the one in the native_locale string.  In both cases,
+                     report a failure instead.  */
+                  const char *actual_new_locale = setlocale (LC_CTYPE, NULL);
+                  if (streq (actual_new_locale, "C")
+                      || codesets_disagree (actual_new_locale, native_locale))
                     {
                       /* Don't risk an endless recursion.  */
                       if (saved_locale[0] != '\0')
