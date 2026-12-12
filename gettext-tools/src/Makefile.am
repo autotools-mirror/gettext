@@ -487,8 +487,13 @@ MOSTLYCLEANFILES += libgettextsrc.res.lo
 else
 WOE32_LIBADD =
 endif
+# In Windows builds with --disable-static, there must be at most one
+# resource object file in each library, otherwise the MSVC linker may report
+# "libgettextsrc.res.obj : fatal error LNK1241: resource file libgettextlib.res.obj already specified".
+if WOE32DLL
 libgettextsrc_la_LIBADD       = $(WOE32_LIBADD)
 libgettextsrc_la_DEPENDENCIES = $(WOE32_LIBADD)
+endif
 
 # How to build libgettextsrc.la.
 # Need ../gnulib-lib/libgettextlib.la.
