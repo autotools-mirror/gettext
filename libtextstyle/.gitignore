@@ -23,6 +23,7 @@
 /lib/asnprintf.c
 /lib/asprintf.c
 /lib/assert.in.h
+/lib/assure.h
 /lib/aszprintf.c
 /lib/attribute.h
 /lib/basename-lgpl.c
@@ -58,6 +59,10 @@
 /lib/close.c
 /lib/concat-filename.c
 /lib/concat-filename.h
+/lib/dirinfo-abstract.c
+/lib/dirinfo-abstract.h
+/lib/dirinfo-impl.c
+/lib/dirinfo-impl.h
 /lib/dup2.c
 /lib/errno.in.h
 /lib/error.c
@@ -75,6 +80,8 @@
 /lib/file-ostream.oo.c
 /lib/file-ostream.oo.h
 /lib/filename.h
+/lib/filenamecat.h
+/lib/filenamecat-lgpl.c
 /lib/flexmember.h
 /lib/float+.h
 /lib/float.c
@@ -93,6 +100,7 @@
 /lib/get_ppid_of.h
 /lib/get_progname_of.c
 /lib/get_progname_of.h
+/lib/getcwd-lgpl.c
 /lib/getdtablesize.c
 /lib/gethostname.c
 /lib/getprogname.c
@@ -254,6 +262,7 @@
 /lib/stpcpy.c
 /lib/str_endswith.c
 /lib/str_startswith.c
+/lib/strdup.c
 /lib/streq.c
 /lib/streq-opt.h
 /lib/strerror.c

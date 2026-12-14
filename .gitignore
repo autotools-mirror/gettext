@@ -74,6 +74,7 @@
 /gettext-tools/libgettextpo/asnprintf.c
 /gettext-tools/libgettextpo/asprintf.c
 /gettext-tools/libgettextpo/assert.in.h
+/gettext-tools/libgettextpo/assure.h
 /gettext-tools/libgettextpo/aszprintf.c
 /gettext-tools/libgettextpo/attribute.h
 /gettext-tools/libgettextpo/basename-lgpl.c
@@ -111,6 +112,10 @@
 /gettext-tools/libgettextpo/concat-filename.c
 /gettext-tools/libgettextpo/concat-filename.h
 /gettext-tools/libgettextpo/diffseq.h
+/gettext-tools/libgettextpo/dirinfo-abstract.c
+/gettext-tools/libgettextpo/dirinfo-abstract.h
+/gettext-tools/libgettextpo/dirinfo-impl.c
+/gettext-tools/libgettextpo/dirinfo-impl.h
 /gettext-tools/libgettextpo/dup2.c
 /gettext-tools/libgettextpo/errno.in.h
 /gettext-tools/libgettextpo/error.c
@@ -123,6 +128,8 @@
 /gettext-tools/libgettextpo/fd-hook.h
 /gettext-tools/libgettextpo/fdopen.c
 /gettext-tools/libgettextpo/filename.h
+/gettext-tools/libgettextpo/filenamecat.h
+/gettext-tools/libgettextpo/filenamecat-lgpl.c
 /gettext-tools/libgettextpo/flexmember.h
 /gettext-tools/libgettextpo/float+.h
 /gettext-tools/libgettextpo/float.c
@@ -144,6 +151,7 @@
 /gettext-tools/libgettextpo/fwriteerror.h
 /gettext-tools/libgettextpo/gcd.c
 /gettext-tools/libgettextpo/gcd.h
+/gettext-tools/libgettextpo/getcwd-lgpl.c
 /gettext-tools/libgettextpo/getdelim.c
 /gettext-tools/libgettextpo/getdtablesize.c
 /gettext-tools/libgettextpo/getline.c
@@ -296,6 +304,7 @@
 /gettext-tools/libgettextpo/str_startswith.c
 /gettext-tools/libgettextpo/strchrnul.c
 /gettext-tools/libgettextpo/strchrnul.valgrind
+/gettext-tools/libgettextpo/strdup.c
 /gettext-tools/libgettextpo/streq.c
 /gettext-tools/libgettextpo/streq-opt.h
 /gettext-tools/libgettextpo/strerror-override.c
