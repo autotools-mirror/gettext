@@ -22,15 +22,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-/* This must match intl/localename.c.  */
-#if defined _LIBC || (defined __GNU_LIBRARY__ && __GNU_LIBRARY__ >= 2)
+/* We don't need a gnulib <locale.h> override here.  */
+#undef setlocale
+
+/* This must match intl/gnulib-lib/localename-unsafe.c.  */
+#if defined _LIBC || ((defined __GLIBC__ && __GLIBC__ >= 2) && !defined __UCLIBC__) || MUSL_LIBC || defined __FreeBSD__ || defined __NetBSD__ || defined __sun || defined __HAIKU__
 # define HAVE_LOCALE_NULL
 #endif
 
 int
 main (int argc, char *argv[])
 {
-/* This test must match the one in intl/localename.c.  */
+/* This test must match the one in intl/gnulib-lib/localename-unsafe.c.  */
 #if defined HAVE_LC_MESSAGES && defined HAVE_LOCALE_NULL
   if (setlocale (LC_ALL, "") == NULL)
     /* Couldn't set locale.  */
